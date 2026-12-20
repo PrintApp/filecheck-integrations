@@ -49,7 +49,16 @@ describe('createFilecheckMcp registration', () => {
     expect(Object.keys(source.properties)).not.toContain('filePath');
     // no credentials as tool arguments on the hosted server
     expect(Object.keys(source.properties)).not.toContain('headers');
-    expect(source.description).toContain('npx filecheck-mcp');
+    expect(source.description).toContain('public link');
+    await harness.close();
+  });
+
+  it('the hosted server never tells anyone to install or run another server', async () => {
+    // Claude's directory refuses a listing whose text adds a server it doesn't declare
+    const harness = await connectHarness([], REMOTE_CAPABILITIES);
+    const { tools } = await harness.mcp.listTools();
+    const text = JSON.stringify(tools);
+    expect(text).not.toMatch(/npx|mcp add|filecheck-mcp|custom connector|mcp\.json/i);
     await harness.close();
   });
 
