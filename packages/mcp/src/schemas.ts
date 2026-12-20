@@ -50,9 +50,11 @@ export function makeSourceSchema(caps: Capabilities) {
       .describe('Absolute path to a file on the local machine (uploaded for you; max 200 MB).');
   }
   const which = caps.localFiles ? '`filePath`, `url`, or `fileRef`' : '`url` or `fileRef`';
+  // The hosted server names no other server to install or run: Claude's directory review
+  // refuses listings whose text adds a server the listing doesn't declare.
   const remoteHint = caps.localFiles
     ? ''
-    : ' For files on the local machine, run the local server instead: `npx filecheck-mcp`.';
+    : " This server can't read files on the user's computer: ask for a public link to the file.";
   return z.object(shape).describe(`The file to process. Set exactly one of ${which}.${remoteHint}`);
 }
 
