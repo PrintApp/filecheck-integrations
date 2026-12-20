@@ -1,5 +1,11 @@
 # filecheck-mcp
 
+## 0.3.11
+
+### Patch Changes
+
+- f43babc: Add `mcpName` (`io.filecheck/filecheck`) so the package can be listed in the official MCP Registry.
+
 ## 0.3.10
 
 ### Patch Changes

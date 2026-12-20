@@ -1,6 +1,6 @@
 {
   "name": "filecheck-mcp",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "description": "Filecheck MCP server — preflight, fix, validate, and optimize print files from AI agents",
   "mcpName": "io.filecheck/filecheck",
   "license": "MIT",
