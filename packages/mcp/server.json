@@ -1,0 +1,66 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.filecheck/filecheck",
+  "title": "Filecheck",
+  "description": "Check, fix and validate print files, and set up upload rules and workflows for print products.",
+  "version": "0.3.11",
+  "websiteUrl": "https://filecheck.io/integrations/mcp",
+  "repository": {
+    "url": "https://github.com/PrintApp/filecheck-integrations",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "icons": [
+    {
+      "src": "https://filecheck.io/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    },
+    {
+      "src": "https://filecheck.io/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.filecheck.io/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Only for clients that don't sign in with OAuth: a Filecheck secret key from the dashboard Dev Hub.",
+          "value": "Bearer {api_key}",
+          "isRequired": false,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "Filecheck secret key (sk_...)",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "filecheck-mcp",
+      "version": "0.3.11",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FILECHECK_API_KEY",
+          "description": "Filecheck secret key (sk_...) from the dashboard Dev Hub, under API keys",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
